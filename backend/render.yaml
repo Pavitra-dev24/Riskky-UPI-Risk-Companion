@@ -1,0 +1,20 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: push this repo to GitHub, then in Render dashboard use
+# "New +" -> "Blueprint" and point it at the repo. Render reads this
+# file automatically and provisions the service below.
+services:
+  - type: web
+    name: upi-risk-companion-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt && python train_model.py"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: ALLOWED_ORIGINS
+        # Comma-separated list, no spaces. Update after your Vercel deploy,
+        # e.g. https://upi-risk-companion.vercel.app
+        value: "http://localhost:5173"
