@@ -5,7 +5,7 @@ const STROKE = 5;
 const RADIUS = (SIZE - STROKE) / 2;
 const CIRC = 2 * Math.PI * RADIUS;
 
-export default function CoolingOffRing({ seconds, onComplete, tone = "alert" }) {
+export default function CoolingOffRing({ seconds, onComplete, tone = "negative" }) {
   const [remaining, setRemaining] = useState(seconds);
 
   useEffect(() => {
@@ -31,12 +31,12 @@ export default function CoolingOffRing({ seconds, onComplete, tone = "alert" }) 
 
   const progress = seconds > 0 ? remaining / seconds : 0;
   const offset = CIRC * progress;
-  const color = tone === "alert" ? "#C1442E" : "#C9832B";
+  const color = tone === "negative" ? "#d03238" : "#b86700";
 
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: SIZE, height: SIZE }}>
       <svg width={SIZE} height={SIZE} className="-rotate-90">
-        <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} stroke="#EADFD3" strokeWidth={STROKE} fill="none" />
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} stroke="#e8ebe6" strokeWidth={STROKE} fill="none" />
         <circle
           cx={SIZE / 2} cy={SIZE / 2} r={RADIUS}
           stroke={color} strokeWidth={STROKE} fill="none"
@@ -46,7 +46,7 @@ export default function CoolingOffRing({ seconds, onComplete, tone = "alert" }) 
           style={{ transition: "stroke-dashoffset 60ms linear" }}
         />
       </svg>
-      <span className="absolute font-display font-semibold text-sm text-ink">
+      <span className="absolute font-display font-extrabold text-sm text-ink">
         {remaining > 0 ? remaining.toFixed(1) : "✓"}
       </span>
     </div>

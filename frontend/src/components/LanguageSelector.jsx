@@ -9,10 +9,10 @@ export default function LanguageSelector({ value, onChange }) {
           <button
             key={l.code}
             onClick={() => onChange(l.code)}
-            className={`${l.font} px-3.5 py-1.5 rounded-full text-sm font-medium border transition-colors
+            className={`${l.font} px-4 py-2 rounded-full text-sm font-semibold border transition-colors
               ${active
-                ? "bg-indigo text-canvas border-indigo"
-                : "bg-card text-ink/70 border-ink/10 hover:border-saffron hover:text-ink"}`}
+                ? "bg-ink text-canvas-soft border-ink"
+                : "bg-canvas text-body border-ink/15 hover:border-ink/40"}`}
             aria-pressed={active}
           >
             {l.label}

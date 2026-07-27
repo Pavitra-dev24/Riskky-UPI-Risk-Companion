@@ -1,5 +1,5 @@
-const SELECT_CLS = "w-full bg-canvas border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:border-saffron outline-none";
-const LABEL_CLS = "text-xs font-semibold uppercase tracking-wide text-ink/50 mb-1 block";
+const SELECT_CLS = "w-full bg-canvas border border-ink text-ink rounded-wmd px-3.5 py-2.5 text-sm focus:border-ink focus:ring-2 focus:ring-primary/50 outline-none";
+const LABEL_CLS = "text-xs font-semibold uppercase tracking-wide text-mute mb-1.5 block";
 const TOGGLE_LABELS = [
   ["payee_handle_looks_personal", "'Business' handle looks personal"],
   ["qr_amount_prefilled_mismatch", "QR pre-filled amount looks wrong"],
@@ -11,8 +11,8 @@ export default function CustomBuilder({ payee, amount, context, onPayeeChange, o
   const set = (key, val) => onContextChange({ ...context, [key]: val });
 
   return (
-    <div className="rounded-xl border border-ink/10 bg-card p-4 space-y-4">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div className="rounded-wxl border border-ink/10 bg-canvas-soft p-5 space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
           <label className={LABEL_CLS}>Payee</label>
           <input
@@ -69,14 +69,14 @@ export default function CustomBuilder({ payee, amount, context, onPayeeChange, o
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
         {TOGGLE_LABELS.map(([key, text]) => (
-          <label key={key} className="flex items-center gap-2 text-sm text-ink/80 cursor-pointer">
+          <label key={key} className="flex items-center gap-2.5 text-sm text-ink/85 cursor-pointer">
             <input
               type="checkbox"
               checked={context[key]}
               onChange={(e) => set(key, e.target.checked)}
-              className="w-4 h-4 accent-saffron"
+              className="w-4 h-4 accent-ink"
             />
             {text}
           </label>

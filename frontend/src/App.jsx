@@ -61,65 +61,74 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-canvas">
-      <Header lang={lang} fontClass={fontClass} />
+      {/* hero-band: sage canvas-soft, split layout desktop / stacked mobile */}
+      <div className="bg-canvas-soft">
+        <div className="max-w-5xl mx-auto px-6 py-12 sm:py-16">
+          <Header lang={lang} fontClass={fontClass} />
 
-      <main className="max-w-5xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10 items-start">
-        <div className="space-y-8 order-2 lg:order-1">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-ink/40 mb-2">
-              {UI.chooseLanguage[lang] || UI.chooseLanguage.en}
-            </p>
-            <LanguageSelector value={lang} onChange={setLang} />
-          </div>
-
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-ink/40 mb-2">
-              {UI.chooseScenario[lang] || UI.chooseScenario.en}
-            </p>
-            <ScenarioPicker selectedId={customMode ? null : selectedPresetId} onSelect={selectPreset} lang={lang} fontClass={fontClass} />
-          </div>
-
-          <div>
-            <button
-              onClick={() => { setCustomMode((v) => !v); resetFlow(); }}
-              className="text-sm font-semibold text-indigo hover:text-saffron-dark transition-colors"
-            >
-              {customMode ? "▾" : "▸"} {UI.buildOwn[lang] || UI.buildOwn.en}
-            </button>
-            {customMode && (
-              <div className="mt-3">
-                <CustomBuilder
-                  payee={payee}
-                  amount={amount}
-                  context={context}
-                  onPayeeChange={(v) => { setPayee(v); resetFlow(); }}
-                  onAmountChange={(v) => { setAmount(v); resetFlow(); }}
-                  onContextChange={(c) => { setContext(c); resetFlow(); }}
-                />
+          <main className="mt-12 grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-10 items-start">
+            <div className="space-y-8 order-2 lg:order-1">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-mute mb-2.5">
+                  {UI.chooseLanguage[lang] || UI.chooseLanguage.en}
+                </p>
+                <LanguageSelector value={lang} onChange={setLang} />
               </div>
-            )}
-          </div>
-        </div>
 
-        <div className="order-1 lg:order-2 lg:sticky lg:top-10">
-          <PhoneMock
-            payee={payee}
-            amount={amount}
-            lang={lang}
-            fontClass={fontClass}
-            status={status}
-            result={result}
-            loading={loading}
-            error={error}
-            onCheck={handleCheck}
-            onConfirm={() => setStatus("confirmed")}
-            onCancel={() => setStatus("cancelled")}
-            onReset={resetFlow}
-          />
-        </div>
-      </main>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-mute mb-2.5">
+                  {UI.chooseScenario[lang] || UI.chooseScenario.en}
+                </p>
+                <ScenarioPicker selectedId={customMode ? null : selectedPresetId} onSelect={selectPreset} lang={lang} fontClass={fontClass} />
+              </div>
 
-      <HowItWorks />
+              <div>
+                <button
+                  onClick={() => { setCustomMode((v) => !v); resetFlow(); }}
+                  className="text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink transition-colors"
+                >
+                  {customMode ? "▾" : "▸"} {UI.buildOwn[lang] || UI.buildOwn.en}
+                </button>
+                {customMode && (
+                  <div className="mt-3">
+                    <CustomBuilder
+                      payee={payee}
+                      amount={amount}
+                      context={context}
+                      onPayeeChange={(v) => { setPayee(v); resetFlow(); }}
+                      onAmountChange={(v) => { setAmount(v); resetFlow(); }}
+                      onContextChange={(c) => { setContext(c); resetFlow(); }}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="order-1 lg:order-2 lg:sticky lg:top-10">
+              <PhoneMock
+                payee={payee}
+                amount={amount}
+                lang={lang}
+                fontClass={fontClass}
+                status={status}
+                result={result}
+                loading={loading}
+                error={error}
+                onCheck={handleCheck}
+                onConfirm={() => setStatus("confirmed")}
+                onCancel={() => setStatus("cancelled")}
+                onReset={resetFlow}
+              />
+            </div>
+          </main>
+        </div>
+      </div>
+
+      {/* content-band: white canvas */}
+      <div className="bg-canvas">
+        <HowItWorks />
+      </div>
+
       <Footer />
     </div>
   );
