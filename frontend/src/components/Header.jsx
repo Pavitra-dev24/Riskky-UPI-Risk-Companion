@@ -7,7 +7,7 @@ export default function Header({ lang, fontClass }) {
         Portfolio prototype · not affiliated with Google, NPCI, or any bank
       </span>
       <h1 className="font-display font-extrabold text-ink mt-5 leading-[0.98] tracking-tight text-[2.75rem] sm:text-[3.5rem]">
-        Vernacular UPI
+        Riskky — UPI
         <br />
         Risk Companion
       </h1>

@@ -11,10 +11,10 @@ export default function HowItWorks() {
       <p className="text-body mt-4 max-w-2xl leading-relaxed text-lg">
         Google Pay carries roughly a third of India's UPI volume, and as of late 2025 hadn't yet
         adopted the government's phone-number-level Fraud Risk Indicator. That signal, even fully
-        rolled out, says nothing about what a specific transaction looks like in context — a
-        collect request disguised as a refund, a QR code with a pre-filled amount, a caller asking
-        for screen-share access. This prototype targets that different, narrower gap: the ten
-        seconds before a PIN is entered, explained in plain language rather than financial jargon.
+        rolled out, says nothing about what a specific transaction looks like in context (a collect
+        request disguised as a refund, a QR code with a pre-filled amount, a caller asking for screen-share access).
+        This project targets that different, narrower gap. It focuses on the ten seconds before a PIN is entered, 
+        explained in plain language rather than financial jargon.
       </p>
 
       <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
