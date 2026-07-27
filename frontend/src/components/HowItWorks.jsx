@@ -1,7 +1,7 @@
 const STEPS = [
   { key: "start", label: "Scan or enter", desc: "A QR scan, a typed handle, or a collect request arrives.", highlight: false },
   { key: "pause", label: "This tool's moment", desc: "Rules + a small classifier score the transaction's shape and explain it in your language, before you act.", highlight: true },
-  { key: "act", label: "You decide", desc: "Confirm, or cancel — the decision always stays with you.", highlight: false },
+  { key: "act", label: "You decide", desc: "Confirm, or cancel. The decision always stays with you.", highlight: false },
 ];
 
 export default function HowItWorks() {
@@ -41,7 +41,7 @@ export default function HowItWorks() {
         </div>
         <div className="rounded-wxl bg-primary-pale p-5">
           <p className="font-display font-extrabold text-ink text-sm">Vernacular layer</p>
-          <p className="text-ink-deep text-sm mt-1.5 leading-relaxed">Explanations in seven Indian languages, read aloud — not a legal disclaimer in translation.</p>
+          <p className="text-ink-deep text-sm mt-1.5 leading-relaxed">Explanations in seven Indian languages, read aloud (not a legal disclaimer in translation).</p>
         </div>
       </div>
     </section>
