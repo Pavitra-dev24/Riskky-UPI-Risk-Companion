@@ -1,4 +1,4 @@
-# Vernacular UPI Risk Companion
+# Riskky - UPI Risk Companion
 
 A portfolio prototype built for the **Google Software Application Development
 Apprenticeship (India, March 2027 start)** application. It targets a specific,
