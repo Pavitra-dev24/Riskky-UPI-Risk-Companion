@@ -5,9 +5,17 @@
 ![Deployed](https://img.shields.io/badge/deployed-vercel%20%2B%20render-black)
 ![Languages](https://img.shields.io/badge/languages-7-orange)
 
-Explains UPI transaction risk in the user's own Indian language, in the moment before a payment is confirmed. Government level fraud signals flag risky phone numbers, but say nothing about what a specific transaction looks like in context. This project checks the shape of a transaction instead: a collect request framed as a refund, a QR code with a mismatched amount, a request to install a screen share app. No real payments are processed anywhere in this project.
+Explains UPI transaction risk in the user's own Indian language, in the moment before a payment is confirmed. No real payments are processed anywhere in this project.
 
 Live: https://upi-risk-companion.vercel.app
+
+## What this project does
+
+Takes the context of a UPI transaction, the relationship with the payee, how the request was framed, the amount, how it was initiated, and a few risk flags, then runs it through a rules engine and a trained classifier together. Returns a risk score, a plain language explanation in the user's chosen language, the specific patterns that were matched, and whether a short cooling off period is required before the user can proceed. The frontend simulates a payment confirmation screen so this check happens at the exact point where a real PIN would be entered.
+
+## What it tries to solve
+
+Government level fraud signals, like the Fraud Risk Indicator, flag risky phone numbers, but say nothing about what a specific transaction looks like in context. Scams such as a collect request disguised as a refund, a QR code with a mismatched amount, or a fake verification call asking for remote access all succeed in that gap, especially for users who are not comfortable reading fast, English heavy financial jargon. This project targets that narrower problem: explaining risk in plain, local language, at the one moment that actually matters, before the PIN is entered.
 
 ## Highlights
 
