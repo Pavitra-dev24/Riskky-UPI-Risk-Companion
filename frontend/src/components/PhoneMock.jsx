@@ -12,7 +12,6 @@ export default function PhoneMock({
       <div className="rounded-wxl border border-ink bg-canvas p-6 flex flex-col gap-5 min-h-[440px]">
         <div className="flex items-center justify-between">
           <span className="font-display font-extrabold text-ink text-base tracking-tight">PaySaathi</span>
-          <span className="text-[11px] text-mute font-body uppercase tracking-wider font-semibold">demo</span>
         </div>
 
         <div>

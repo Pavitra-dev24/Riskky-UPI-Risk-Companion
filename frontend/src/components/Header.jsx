@@ -4,7 +4,7 @@ export default function Header({ lang, fontClass }) {
   return (
     <div>
       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-body bg-canvas border border-ink/10 px-3 py-1.5 rounded-full">
-        Portfolio Project · not affiliated with Google, NPCI, or any bank
+        Not affiliated with Google, NPCI, or any bank
       </span>
       <h1 className="font-display font-extrabold text-ink mt-5 leading-[0.98] tracking-tight text-[2.75rem] sm:text-[3.5rem]">
         Riskky — UPI
