@@ -1,9 +1,11 @@
 # Riskky — UPI Risk Companion
 
+[![Live App](https://img.shields.io/badge/Live-App-2ea44f?style=for-the-badge)](https://upi-risk-companion.vercel.app/)
 ![Frontend](https://img.shields.io/badge/frontend-react%20%2B%20vite-61DAFB)
 ![Backend](https://img.shields.io/badge/backend-fastapi-009688)
-![Deployed](https://img.shields.io/badge/deployed-vercel%20%2B%20render-black)
 ![Languages](https://img.shields.io/badge/languages-7-orange)
+![Backend on Render](https://img.shields.io/badge/Backend-Render-46E3B7?style=flat-square)
+![Frontend on Vercel](https://img.shields.io/badge/Frontend-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 Explains UPI transaction risk in the user's own Indian language, in the moment before a payment is confirmed. No real payments are processed anywhere in this project.
 
