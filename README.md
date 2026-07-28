@@ -1,4 +1,4 @@
-# Riskky - UPI Risk Companion
+# Riskky — UPI Risk Companion
 
 ![Frontend](https://img.shields.io/badge/frontend-react%20%2B%20vite-61DAFB)
 ![Backend](https://img.shields.io/badge/backend-fastapi-009688)
