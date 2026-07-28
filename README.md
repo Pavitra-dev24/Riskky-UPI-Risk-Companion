@@ -1,6 +1,31 @@
 # Riskky - UPI Risk Companion
 
-Explains UPI transaction risk in the user's own Indian language, before a payment is confirmed. Government-level fraud signals flag risky phone numbers, but say nothing about what a specific transaction looks like in context. This project checks the shape of a transaction instead: a collect request framed as a refund, a QR code with a mismatched amount, a request to install a screen-share app. No real payments are processed anywhere in this project.
+![Frontend](https://img.shields.io/badge/frontend-react%20%2B%20vite-61DAFB)
+![Backend](https://img.shields.io/badge/backend-fastapi-009688)
+![Deployed](https://img.shields.io/badge/deployed-vercel%20%2B%20render-black)
+![Languages](https://img.shields.io/badge/languages-7-orange)
+
+Explains UPI transaction risk in the user's own Indian language, in the moment before a payment is confirmed. Government level fraud signals flag risky phone numbers, but say nothing about what a specific transaction looks like in context. This project checks the shape of a transaction instead: a collect request framed as a refund, a QR code with a mismatched amount, a request to install a screen share app. No real payments are processed anywhere in this project.
+
+Live: https://upi-risk-companion.vercel.app
+
+## Highlights
+
+- Ten explainable rules, written from documented UPI scam patterns, blended with a logistic regression classifier rather than a single black box score.
+- The classifier is trained on synthetic data, and this is disclosed directly in the code, not glossed over.
+- Risk explanations are delivered in seven Indian languages and read aloud through the browser's built in speech synthesis.
+- Flagged transactions require a short cooling off period before the user can proceed, an interface level nudge, not just a warning label.
+- The "proceed anyway" action deliberately avoids the brand's primary color, so overriding a warning never looks like the rewarded choice.
+- Frontend and backend deploy independently on Vercel and Render, connected through environment variables rather than a shared config.
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | FastAPI, scikit-learn |
+| Hosting | Vercel (frontend), Render (backend) |
+| Languages | English, Hindi, Tamil, Telugu, Bengali, Kannada, Marathi |
 
 ## Architecture
 
