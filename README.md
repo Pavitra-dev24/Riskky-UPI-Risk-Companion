@@ -101,14 +101,3 @@ cp .env.example .env
 npm run dev
 ```
 Open the local URL Vite prints, usually `http://localhost:5173`.
-
-## Deployment
-
-Live: https://upi-risk-companion.vercel.app
-
-Backend runs on Render as a Python web service. Root directory `backend`, build command `pip install -r requirements.txt && python train_model.py`, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set the `ALLOWED_ORIGINS` environment variable to the frontend's URL.
-
-Frontend runs on Vercel. Root directory `frontend`. Set the `VITE_API_BASE_URL` environment variable to the backend's URL.
-
-## Sources
-Scam patterns are based on public 2025-2026 reporting on UPI fraud trends and the Fraud Risk Indicator gap.
